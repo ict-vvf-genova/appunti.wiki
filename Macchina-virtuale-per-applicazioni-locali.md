@@ -8,7 +8,7 @@ Levata autenticazione proxy da Squid
 
 Crea il file nella directory `/etc/profile.d`:
 
-`sudo nano /etc/profile.d/proxy.sh`
+`$ sudo nano /etc/profile.d/proxy.sh`
 
 Inserisci nello script l'indirizzo del proxy per tutti gli utenti:
 
@@ -26,7 +26,7 @@ export NO_PROXY="127.0.0.1,localhost,*.dipvvf.it,*.vigilfuoco.it"
 
 Aggiungi il permesso di esecuzione allo script:
 
-`sudo chmod +x /etc/profile.d/proxy.sh`
+`$ sudo chmod +x /etc/profile.d/proxy.sh`
 
 Al login dell'utente il proxy viene settato.
 
@@ -34,6 +34,19 @@ Verifica che il proxy sia configurato da console:
 
 ```
 $ env | grep -i proxy
+```
+
+Anche il gestore dei pacchetti APT ha bisogno di settare il proxy.
+Esegui da console:
+
+`$ sudo nano /etc/apt/apt.conf.d/80proxy`
+
+e inserisci:
+
+```
+Acquire::http::proxy "http://proxy.ge.dipvvf.it:3128/";
+Acquire::https::proxy "http://proxy.ge.dipvvf.it:3128/";
+Acquire::ftp::proxy "ftp://proxy.ge.dipvvf.it:3128/";
 ```
 
 Fonte: https://computingforgeeks.com/how-to-set-system-proxy-on-debian-linux/
