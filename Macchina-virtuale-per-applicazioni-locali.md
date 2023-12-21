@@ -4,6 +4,39 @@ ip: 192.168.2.84
 
 Levata autenticazione proxy da Squid
 
+## Proxy system-wide su Debian 12
+
+Crea il file nella directory `/etc/profile.d`:
+
+`sudo nano /etc/profile.d/proxy.sh`
+
+Inserisci nello script l'indirizzo del proxy per tutti gli utenti:
+
+```
+export http_proxy="http://proxy.ge.dipvvf.it:3128/"
+export https_proxy="http://proxy.ge.dipvvf.it:3128/"
+export ftp_proxy="http://proxy.ge.dipvvf.it:3128/"
+export no_proxy="127.0.0.1,localhost,*.dipvvf.it,*.vigilfuoco.it"
+
+export HTTP_PROXY="http://proxy.ge.dipvvf.it:3128/"
+export HTTPS_PROXY="http://proxy.ge.dipvvf.it:3128/"
+export FTP_PROXY="http://proxy.ge.dipvvf.it:3128/"
+export NO_PROXY="127.0.0.1,localhost,*.dipvvf.it,*.vigilfuoco.it"
+
+Aggiungi il permesso di esecuzione allo script:
+
+`sudo chmod +x /etc/profile.d/proxy.sh`
+
+Al login dell'utente il proxy viene settato.
+
+Verifica che il proxy sia configurato da console:
+
+```
+$ env | grep -i proxy
+```
+
+Fonte: https://computingforgeeks.com/how-to-set-system-proxy-on-debian-linux/
+
 ## Installa RDP su Debian 12
 
 Collegati in ssh alla macchina virtuale ed esegui:
