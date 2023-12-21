@@ -22,6 +22,7 @@ export HTTP_PROXY="http://proxy.ge.dipvvf.it:3128/"
 export HTTPS_PROXY="http://proxy.ge.dipvvf.it:3128/"
 export FTP_PROXY="http://proxy.ge.dipvvf.it:3128/"
 export NO_PROXY="127.0.0.1,localhost,*.dipvvf.it,*.vigilfuoco.it"
+```
 
 Aggiungi il permesso di esecuzione allo script:
 
