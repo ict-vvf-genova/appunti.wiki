@@ -4,6 +4,10 @@ ip: 192.168.2.84
 
 Levata autenticazione proxy da Squid
 
+## Auto aggiornamento di sicurezza
+
+FIXME
+
 ## Proxy system-wide su Debian 12
 
 Crea il file nella directory `/etc/profile.d`:
