@@ -39,7 +39,7 @@ $ env | grep -i proxy
 Anche il gestore dei pacchetti APT ha bisogno di settare il proxy.
 Esegui da console:
 
-`$ sudo nano /etc/apt/apt.conf.d/80proxy`
+`$ sudo nano /etc/apt/apt.conf`
 
 e inserisci:
 
