@@ -6,7 +6,18 @@ Levata autenticazione proxy da Squid
 
 ## Auto aggiornamento di sicurezza
 
-FIXME
+Installa i pacchetti occorrenti:
+
+`sudo apt install unattended-upgrades apt-config-auto-update`
+
+
+Avvia il servizio automatico al reboot:
+
+`sudo systemctl enable unattended-upgrades`
+
+Fonti:
+* https://www.linuxcapable.com/how-to-configure-unattended-upgrades-on-debian-linux/
+* https://wiki.debian.org/UnattendedUpgrades#Modifying_download_and_upgrade_schedules_.28on_systemd.29
 
 ## Proxy system-wide su Debian 12
 
