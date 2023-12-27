@@ -10,16 +10,21 @@ Installa i pacchetti occorrenti:
 
 `sudo apt install unattended-upgrades apt-config-auto-update`
 
-Avvia il servizio automatico al reboot:
+Verifica l'abilitazione del servizio automatico:
 
-`sudo systemctl enable unattended-upgrades`
+```
+sudo systemctl enable unattended-upgrades
+sudo systemctl start unattended-upgrades
+```
 
-e configura l'aggiornamento automatico con:
+ed avvia l'aggiornamento automatico con:
 
 `sudo dpkg-reconfigure -plow unattended-upgrades`
 
 che crea il file `/etc/apt/apt.conf.d/20auto-upgrades`.
 
+Quando il sistema si aggiorna automaticamente, registra l'attività nella directory
+`/var/log/unattended-upgrades/`.
 
 Fonti:
 * https://www.linuxcapable.com/how-to-configure-unattended-upgrades-on-debian-linux/
