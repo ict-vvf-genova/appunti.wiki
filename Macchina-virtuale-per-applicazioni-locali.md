@@ -8,19 +8,19 @@ Levata autenticazione proxy da Squid
 
 Installa i pacchetti occorrenti:
 
-`sudo apt install unattended-upgrades apt-config-auto-update`
+`$ sudo apt install unattended-upgrades apt-config-auto-update`
 
 Verifica l'abilitazione del servizio automatico:
 
 ```
-sudo systemctl enable unattended-upgrades
-sudo systemctl start unattended-upgrades
-sudo systemctl status unattended-upgrades.service
+$ sudo systemctl enable unattended-upgrades
+$ sudo systemctl start unattended-upgrades
+$ sudo systemctl status unattended-upgrades.service
 ```
 
 ed avvia l'aggiornamento automatico con:
 
-`sudo dpkg-reconfigure -plow unattended-upgrades`
+`$ sudo dpkg-reconfigure -plow unattended-upgrades`
 
 che crea il file `/etc/apt/apt.conf.d/20auto-upgrades`.
 
@@ -55,7 +55,7 @@ Aggiungi il permesso di esecuzione allo script:
 
 `$ sudo chmod +x /etc/profile.d/proxy.sh`
 
-Al login dell'utente il proxy viene settato.
+Al login dell'utente il proxy viene settato, non c'è bisogno di settarlo anche nella GUI.
 
 Verifica che il proxy sia configurato da console:
 
@@ -82,6 +82,12 @@ Fonte: https://computingforgeeks.com/how-to-set-system-proxy-on-debian-linux/
 
 Collegati in ssh alla macchina virtuale ed esegui:
 
-`sudo apt install xrdp`
+`$ sudo apt install xrdp`
 
 Fonte: https://itslinuxfoss.com/install-xrdp-server-remote-desktop-debian-12/
+
+## Aggiungi utente
+
+`$ sudo adduser grist`
+
+Fonte: https://itslinuxfoss.com/add-delete-users-debian-12/
