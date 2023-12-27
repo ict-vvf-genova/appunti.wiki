@@ -88,6 +88,22 @@ Fonte: https://itslinuxfoss.com/install-xrdp-server-remote-desktop-debian-12/
 
 ## Aggiungi utente
 
+Aggiungi l'utente `grist`:
+
 `$ sudo adduser grist`
+
+Verifica in quali gruppi è inserito:
+`$ groups grist`
+
+Se occorre, aggiungilo al gruppo `sudo`:
+
+```
+$ su -
+$ usermod -aG sudo grist
+```
+
+E verifica che sia stato effettivamente inserito:
+
+`$ groups grist`
 
 Fonte: https://itslinuxfoss.com/add-delete-users-debian-12/
