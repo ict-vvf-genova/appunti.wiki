@@ -15,6 +15,7 @@ Verifica l'abilitazione del servizio automatico:
 ```
 sudo systemctl enable unattended-upgrades
 sudo systemctl start unattended-upgrades
+sudo systemctl status unattended-upgrades.service
 ```
 
 ed avvia l'aggiornamento automatico con:
