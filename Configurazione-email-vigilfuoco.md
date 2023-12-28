@@ -6,4 +6,4 @@ Username: `nome.cognome@vigilfuoco.it`
 
 Password: password del dominio dipvvf.it
 
-Usa SSL, no TSL.
+Connessione protetta tramite SSL, non TSL.
