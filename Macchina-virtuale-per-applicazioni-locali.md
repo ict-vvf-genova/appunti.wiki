@@ -1,6 +1,12 @@
 ## Rete
 
-ip: 192.168.2.84
+ip statico: 192.168.2.84
+
+netmask: 255.255.0.0
+
+gateway: 192.168.0.1
+
+dns: 192.168.1.21, 192.168.1.22, 192.168.1.23, 192.168.1.24
 
 Levata autenticazione proxy da Squid
 
