@@ -86,6 +86,8 @@ Fonte: https://computingforgeeks.com/how-to-set-system-proxy-on-debian-linux/
 
 ## Installa RDP su Debian 12
 
+> :information_source: RDP login sarà integrato in Gnome dalla prossima release
+
 Collegati in ssh alla macchina virtuale ed esegui:
 
 `$ sudo apt install xrdp`
