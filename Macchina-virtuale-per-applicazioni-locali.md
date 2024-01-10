@@ -18,6 +18,21 @@ username: grist
 
 password: Mai falso, mai falso, mai falso e basta
 
+## Server OpenSSH
+
+Esegui:
+
+```
+$ sudo apt install openssh-server
+$ sudo systemctl start ssh
+$ sudo systemctl enable ssh
+$ sudo systemctl status ssh
+```
+
+Verifica se necessario aprire la porta 22.
+
+Fonte: https://linuxgenie.net/how-to-configure-and-enable-ssh-on-debian-12/
+
 ## Proxy system-wide su Debian 12
 
 Leva autenticazione nel proxy Squid della rete locale per questo indirizzo ip.
