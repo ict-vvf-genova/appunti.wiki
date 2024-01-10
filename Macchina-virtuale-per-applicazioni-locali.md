@@ -129,3 +129,11 @@ Fonte: https://itslinuxfoss.com/add-delete-users-debian-12/
 Esegui:
 
 `$ sudo apt install podman`
+
+## Consenti l'apertura di porta 80 a processi non privilegiati
+
+Aggiungi:
+
+`net.ipv4.ip_unprivileged_port_start=80`
+
+al file `/etc/sysctl.conf`
