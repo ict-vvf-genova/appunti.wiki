@@ -39,7 +39,7 @@ Fonte: https://itslinuxfoss.com/set-up-static-ip-address-debian-12-linux/
 ## Configura indirizzo statico nel dns di rete locale
 
 Collegati in RDP al server 192.168.2.21 (vfdc1) con utente amministratore locale.
-Nel menù `strumenti di amministrazione` apri `DNS`.
+Lancia l'applicazione di configurazione `Start > Administration Tools > DNS`.
 
 Apri le tendine a sinistra e trova `ge.dipvvf.it`.
 Click con il destro ed aggiungi un nuovo `A Record`:
