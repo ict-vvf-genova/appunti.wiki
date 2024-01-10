@@ -87,21 +87,9 @@ Fonti:
 * https://www.linuxcapable.com/how-to-configure-unattended-upgrades-on-debian-linux/
 * https://wiki.debian.org/UnattendedUpgrades#Modifying_download_and_upgrade_schedules_.28on_systemd.29
 
-
-
-## Installa RDP su Debian 12
-
-> :information_source: RDP login sarà integrato in Gnome dalla prossima release
-
-Collegati in ssh alla macchina virtuale ed esegui:
-
-`$ sudo apt install xrdp`
-
-Fonte: https://itslinuxfoss.com/install-xrdp-server-remote-desktop-debian-12/
-
 ## Aggiungi utente
 
-Aggiungi l'utente `grist`:
+Se non l'hai già fatto durante l'installazione, aggiungi l'utente `grist`:
 
 `$ sudo adduser grist`
 
