@@ -18,33 +18,6 @@ username: grist
 
 password: Mai falso, mai falso, mai falso e basta
 
-## Auto aggiornamento di sicurezza
-
-Installa i pacchetti occorrenti:
-
-`$ sudo apt install unattended-upgrades apt-config-auto-update`
-
-Verifica l'abilitazione del servizio automatico:
-
-```
-$ sudo systemctl enable unattended-upgrades
-$ sudo systemctl start unattended-upgrades
-$ sudo systemctl status unattended-upgrades.service
-```
-
-ed avvia l'aggiornamento automatico con:
-
-`$ sudo dpkg-reconfigure -plow unattended-upgrades`
-
-che crea il file `/etc/apt/apt.conf.d/20auto-upgrades`.
-
-Quando il sistema si aggiorna automaticamente, registra l'attività nella directory
-`/var/log/unattended-upgrades/`.
-
-Fonti:
-* https://www.linuxcapable.com/how-to-configure-unattended-upgrades-on-debian-linux/
-* https://wiki.debian.org/UnattendedUpgrades#Modifying_download_and_upgrade_schedules_.28on_systemd.29
-
 ## Proxy system-wide su Debian 12
 
 Leva autenticazione nel proxy Squid della rete locale per questo indirizzo ip.
@@ -58,13 +31,7 @@ Inserisci nello script l'indirizzo del proxy per tutti gli utenti:
 ```
 export http_proxy="http://proxy.ge.dipvvf.it:3128/"
 export https_proxy="http://proxy.ge.dipvvf.it:3128/"
-export ftp_proxy="http://proxy.ge.dipvvf.it:3128/"
-export no_proxy="127.0.0.1,localhost,*.dipvvf.it,*.vigilfuoco.it"
-
-export HTTP_PROXY="http://proxy.ge.dipvvf.it:3128/"
-export HTTPS_PROXY="http://proxy.ge.dipvvf.it:3128/"
-export FTP_PROXY="http://proxy.ge.dipvvf.it:3128/"
-export NO_PROXY="127.0.0.1,localhost,*.dipvvf.it,*.vigilfuoco.it"
+export no_proxy="127.0.0.1,localhost,dipvvf.it,vigilfuoco.it"
 ```
 
 Aggiungi il permesso di esecuzione allo script:
@@ -93,6 +60,35 @@ Acquire::ftp::proxy "ftp://proxy.ge.dipvvf.it:3128/";
 ```
 
 Fonte: https://computingforgeeks.com/how-to-set-system-proxy-on-debian-linux/
+
+## Auto aggiornamento di sicurezza
+
+Installa i pacchetti occorrenti:
+
+`$ sudo apt install unattended-upgrades apt-config-auto-update`
+
+Verifica l'abilitazione del servizio automatico:
+
+```
+$ sudo systemctl enable unattended-upgrades
+$ sudo systemctl start unattended-upgrades
+$ sudo systemctl status unattended-upgrades.service
+```
+
+ed avvia l'aggiornamento automatico con:
+
+`$ sudo dpkg-reconfigure -plow unattended-upgrades`
+
+che crea il file `/etc/apt/apt.conf.d/20auto-upgrades`.
+
+Quando il sistema si aggiorna automaticamente, registra l'attività nella directory
+`/var/log/unattended-upgrades/`.
+
+Fonti:
+* https://www.linuxcapable.com/how-to-configure-unattended-upgrades-on-debian-linux/
+* https://wiki.debian.org/UnattendedUpgrades#Modifying_download_and_upgrade_schedules_.28on_systemd.29
+
+
 
 ## Installa RDP su Debian 12
 
