@@ -34,6 +34,13 @@ e poi riavviare la rete con:
 
 `sudo systemctl restart networking`
 
+Verifica anche che il file `/etc/hosts` sia corretto:
+
+```
+127.0.0.1       localhost
+192.168.2.200   apps.ge.dipvvf.it       apps
+```
+
 Fonte: https://itslinuxfoss.com/set-up-static-ip-address-debian-12-linux/
 
 ## Configura indirizzo statico nel dns di rete locale
