@@ -123,3 +123,9 @@ E verifica che sia stato effettivamente inserito:
 `$ groups grist`
 
 Fonte: https://itslinuxfoss.com/add-delete-users-debian-12/
+
+## Installa `podman`, gestore contenitori
+
+Esegui:
+
+`$ sudo apt install podman`
