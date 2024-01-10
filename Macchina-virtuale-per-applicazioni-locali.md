@@ -6,9 +6,17 @@ netmask: 255.255.0.0
 
 gateway: 192.168.0.1
 
-dns: 192.168.1.21, 192.168.1.22, 192.168.1.23, 192.168.1.24
+dns: 192.168.1.21, 192.168.1.22, 192.168.1.23
 
-Levata autenticazione proxy da Squid
+hostname: apps
+
+domain: ge.dipvvf.it
+
+## Utente
+
+username: grist
+
+password: Mai falso, mai falso, mai falso e basta
 
 ## Auto aggiornamento di sicurezza
 
@@ -38,6 +46,8 @@ Fonti:
 * https://wiki.debian.org/UnattendedUpgrades#Modifying_download_and_upgrade_schedules_.28on_systemd.29
 
 ## Proxy system-wide su Debian 12
+
+Leva autenticazione nel proxy Squid della rete locale per questo indirizzo ip.
 
 Crea il file nella directory `/etc/profile.d`:
 
