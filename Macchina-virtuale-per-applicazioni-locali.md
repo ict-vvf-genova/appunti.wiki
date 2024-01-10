@@ -1,16 +1,44 @@
 ## Rete
 
-ip statico: 192.168.2.84
+ip statico: `192.168.2.200`
 
-netmask: 255.255.0.0
+netmask: `255.255.0.0`
 
-gateway: 192.168.0.1
+gateway: `192.168.0.1`
 
-dns: 192.168.1.21, 192.168.1.22, 192.168.1.23
+dns: `192.168.1.21, 192.168.1.22, 192.168.1.23`
 
-hostname: apps
+hostname: `apps`
 
 domain: ge.dipvvf.it
+
+Questi dati possono anche essere inseriti nel file:
+
+`/etc/network/interfaces`
+
+così:
+
+```
+...
+# The primary network interface
+allow-hotplug enp2s0
+iface enp2s0 inet static
+        address 192.168.2.200/16
+        gateway 192.168.0.1
+        # dns-* options are implemented by the resolvconf package, if installed
+        dns-nameservers 192.168.1.21 192.168.1.22 192.168.1.23
+        dns-search ge.dipvvf.it
+```
+
+e poi riavviare la rete con:
+
+`sudo systemctl restart networking`
+
+Fonte: https://itslinuxfoss.com/set-up-static-ip-address-debian-12-linux/
+
+## Configura indirizzo statico nel dns di rete
+
+Inserisci `apps.ge.dipvvf.it` come 192.168.2.84.
 
 ## Utente
 
