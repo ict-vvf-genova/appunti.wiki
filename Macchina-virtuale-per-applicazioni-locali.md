@@ -56,7 +56,6 @@ e inserisci:
 ```
 Acquire::http::proxy "http://proxy.ge.dipvvf.it:3128/";
 Acquire::https::proxy "http://proxy.ge.dipvvf.it:3128/";
-Acquire::ftp::proxy "ftp://proxy.ge.dipvvf.it:3128/";
 ```
 
 Fonte: https://computingforgeeks.com/how-to-set-system-proxy-on-debian-linux/
