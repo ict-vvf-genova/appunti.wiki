@@ -10,7 +10,7 @@ dns: `192.168.1.21, 192.168.1.22, 192.168.1.23`
 
 hostname: `apps`
 
-domain: ge.dipvvf.it
+domain: `ge.dipvvf.it`
 
 Questi dati possono anche essere inseriti nel file:
 
@@ -36,9 +36,16 @@ e poi riavviare la rete con:
 
 Fonte: https://itslinuxfoss.com/set-up-static-ip-address-debian-12-linux/
 
-## Configura indirizzo statico nel dns di rete
+## Configura indirizzo statico nel dns di rete locale
 
-Inserisci `apps.ge.dipvvf.it` come 192.168.2.84.
+Collegati in RDP al server 192.168.2.21 (vfdc1) con utente amministratore locale.
+Nel menù `strumenti di amministrazione` apri `DNS`.
+
+Apri le tendine a sinistra e trova `ge.dipvvf.it`.
+Click con il destro ed aggiungi un nuovo `A Record`:
+inserisci `apps.ge.dipvvf.it` come `192.168.2.200`
+
+FIXME Accesso dai distaccamenti? Con VPN ed RDP?
 
 ## Utente
 
