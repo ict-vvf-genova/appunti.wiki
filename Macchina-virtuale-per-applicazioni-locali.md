@@ -186,3 +186,61 @@ Aggiungi:
 `net.ipv4.ip_unprivileged_port_start=80`
 
 al file `/etc/sysctl.conf`
+
+## Lancia container senza privilegi con podman e systemd
+
+Avvia il container con lo script `run.sh` nel luogo dove vuoi tenere i dati e le configurazioni (`/home/grist`).
+Verifica che funzioni correttamente.
+
+Genera il systemd service unit, con il container acceso, e muovilo nella posizione giusta:
+
+```
+$ podman generate systemd --new --files --name grist
+$ ls
+container-grist.service
+
+$ mkdir -p ~/.config/systemd/user/
+$ mv container-grist.service ~/.config/systemd/user/
+$ ls ~/.config/systemd/user/
+container-grist.service
+
+$ systemctl --user daemon-reload
+```
+
+Ora ferma il container uccidendo lo script `run.sh`.
+
+Avvia l'unità systemd a nome dell'utente di servizio:
+
+```
+$ systemctl --user start container-grist.service
+$ systemctl --user status container-grist.service
+● container-grist.service - Podman container-grist.service
+```
+
+e verifica che funziona.
+
+Se funziona, conferma l'unità per il reboot:
+```
+$ systemctl --user enable container-grist.service
+Created symlink
+```
+
+Riavvia e verifica che funzioni con:
+```
+$ systemctl --user is-active container-grist.service
+active
+
+$ systemctl --user is-enabled container-grist.service
+enabled
+
+Se vuoi fermarlo e verificare:
+```
+$ systemctl --user stop container-grist.service
+$ podman ps  # per verificare
+```
+
+Se vuoi disabilitarlo:
+```
+$ systemctl --user disable container-httpd.service
+Removed
+```
