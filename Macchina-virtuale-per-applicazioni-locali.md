@@ -53,7 +53,7 @@ FIXME Accesso dai distaccamenti? Con VPN ed RDP?
 
 ## Utente di servizio
 
-Crea l'utente di servizio:
+Crea l'utente di servizio per lanciare Grist senza privilegi:
 * username: `grist`
 * password: `Mai falso, mai falso, mai falso e basta`
 
