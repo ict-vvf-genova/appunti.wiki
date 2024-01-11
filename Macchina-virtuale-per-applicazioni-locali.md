@@ -51,22 +51,6 @@ inserisci `apps.ge.dipvvf.it` come `192.168.2.200`
 
 FIXME Accesso dai distaccamenti? Con VPN ed RDP?
 
-## Utente di servizio
-
-Crea l'utente di servizio per lanciare Grist senza privilegi:
-* username: `grist`
-* password: `Mai falso, mai falso, mai falso e basta`
-
-e consentigli di persistere oltre il logout:
-
-```
-$ loginctl show-user webuser | grep ^Linger  # Verifica prima
-$ loginctl enable-linger webuser
-$ loginctl show-user webuser | grep ^Linger  # Verifica dopo
-```
-
-Fonte: https://www.redhat.com/sysadmin/container-systemd-persist-reboot
-
 ## Server OpenSSH
 
 Esegui:
@@ -151,25 +135,43 @@ Fonti:
 * https://www.linuxcapable.com/how-to-configure-unattended-upgrades-on-debian-linux/
 * https://wiki.debian.org/UnattendedUpgrades#Modifying_download_and_upgrade_schedules_.28on_systemd.29
 
-## Aggiungi utente
+## Aggiungi utente di servizio
 
-Se non l'hai già fatto durante l'installazione, aggiungi l'utente `grist`:
+Oltre all'utente privilegiato già creato durante l'installazione,
+crea l'utente di servizio per lanciare Grist senza privilegi:
 
 `$ sudo adduser grist`
+
+* username: `grist`
+* password: `Mai falso, mai falso, mai falso e basta`
+
+e consentigli di persistere oltre il logout:
+
+```
+$ loginctl show-user webuser | grep ^Linger  # Verifica prima
+$ loginctl enable-linger webuser
+$ loginctl show-user webuser | grep ^Linger  # Verifica dopo
+```
+
+Fonte: https://www.redhat.com/sysadmin/container-systemd-persist-reboot
 
 Verifica in quali gruppi è inserito:
 `$ groups grist`
 
-Se occorre, aggiungilo al gruppo `sudo`:
+## Aggiungere un utente a sudo
+
+Se occorre, aggiungi un utente al gruppo `sudo`:
 
 ```
 $ su -
-$ usermod -aG sudo grist
+$ usermod -aG sudo egissi
 ```
 
 E verifica che sia stato effettivamente inserito:
 
-`$ groups grist`
+`$ groups egissi`
+
+Non aggiungere l'utente di servizio che deve rimanere normale.
 
 Fonte: https://itslinuxfoss.com/add-delete-users-debian-12/
 
@@ -187,7 +189,7 @@ Aggiungi:
 
 al file `/etc/sysctl.conf`
 
-## Lancia container senza privilegi con podman e systemd
+## Lancia container senza privilegi al boot
 
 Avvia il container con lo script `run.sh` nel luogo dove vuoi tenere i dati e le configurazioni (`/home/grist`).
 Verifica che funzioni correttamente.
