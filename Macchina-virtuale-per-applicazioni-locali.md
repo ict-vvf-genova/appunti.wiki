@@ -1,16 +1,13 @@
 ## Rete
 
-ip statico: `192.168.2.200`
+Ecco la configurazione da inserire all'istallazione:
 
-netmask: `255.255.0.0`
-
-gateway: `192.168.0.1`
-
-dns: `192.168.1.21, 192.168.1.22, 192.168.1.23`
-
-hostname: `apps`
-
-domain: `ge.dipvvf.it`
+* ip statico: `192.168.2.200`
+* netmask: `255.255.0.0`
+* gateway: `192.168.0.1`
+* dns: `192.168.1.21, 192.168.1.22, 192.168.1.23`
+* hostname: `apps`
+* domain: `ge.dipvvf.it`
 
 Questi dati possono anche essere inseriti nel file:
 
@@ -54,11 +51,21 @@ inserisci `apps.ge.dipvvf.it` come `192.168.2.200`
 
 FIXME Accesso dai distaccamenti? Con VPN ed RDP?
 
-## Utente
+## Utente di servizio
 
-username: grist
+Crea l'utente di servizio:
+* username: `grist`
+* password: `Mai falso, mai falso, mai falso e basta`
 
-password: Mai falso, mai falso, mai falso e basta
+e consentigli di persistere oltre il logout:
+
+```
+$ loginctl show-user webuser | grep ^Linger  # Verifica prima
+$ loginctl enable-linger webuser
+$ loginctl show-user webuser | grep ^Linger  # Verifica dopo
+```
+
+Fonte: https://www.redhat.com/sysadmin/container-systemd-persist-reboot
 
 ## Server OpenSSH
 
