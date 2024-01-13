@@ -20,7 +20,7 @@ ge.dipvvf.it
   required-package: adcli
   required-package: samba-common-bin
 
-$ sudo realm join -v ge.dipvvf.it -U nome.cognome@dipvvf.it  # AD admin user
+$ sudo realm join -v ge.dipvvf.it -U nome.cognome  # AD admin user
 
 /etc/krb5.conf
 default_tgs_enctypes = aes256-cts-hmac-sha1-96 rc4-hmac des-cbc-crc des-cbc-md5
