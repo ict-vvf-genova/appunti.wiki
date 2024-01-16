@@ -3,16 +3,11 @@
 By default the registry list is not populated as the files in the package come from upstream.
 A starting configuration could be the following.
 
-In: 
-`/etc/containers/registries.conf.d/00-unqualified-search-registries.conf`
+In: `/etc/containers/registries.conf.d/00-unqualified-search-registries.conf`
 
-put:
+put: `unqualified-search-registries = ["docker.io"]`
 
-`unqualified-search-registries = ["docker.io"]`
-
-And in:
-
-`/etc/containers/registries.conf.d/01-registries.conf`
+And in: `/etc/containers/registries.conf.d/01-registries.conf`
 
 put: 
 
