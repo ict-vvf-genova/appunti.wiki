@@ -49,7 +49,9 @@ Apri le tendine a sinistra e trova `ge.dipvvf.it`.
 Click con il destro ed aggiungi un nuovo `A Record`:
 inserisci `apps.ge.dipvvf.it` come `192.168.2.200`
 
-FIXME Accesso dai distaccamenti? Con VPN ed RDP?
+## Accesso dai distaccamenti
+
+L'accesso dai distaccamenti se l'ip della macchina è nattato dal CED di Roma.
 
 ## Server OpenSSH
 
@@ -134,6 +136,10 @@ Quando il sistema si aggiorna automaticamente, registra l'attività nella direct
 Fonti:
 * https://www.linuxcapable.com/how-to-configure-unattended-upgrades-on-debian-linux/
 * https://wiki.debian.org/UnattendedUpgrades#Modifying_download_and_upgrade_schedules_.28on_systemd.29
+
+## Installa docker
+
+Fonte: https://docs.docker.com/engine/install/debian/#install-using-the-repository
 
 ## Aggiungi utente di servizio
 
