@@ -82,6 +82,10 @@ Inserisci nello script l'indirizzo del proxy per tutti gli utenti:
 export http_proxy="http://proxy.ge.dipvvf.it:3128/"
 export https_proxy="http://proxy.ge.dipvvf.it:3128/"
 export no_proxy="127.0.0.1,localhost,dipvvf.it,vigilfuoco.it"
+
+export HTTP_PROXY=${http_proxy}
+export HTTPS_PROXY=${https_proxy}
+export NO_PROXY=${no_proxy}
 ```
 
 Aggiungi il permesso di esecuzione allo script:
