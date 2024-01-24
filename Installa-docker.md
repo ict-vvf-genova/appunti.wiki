@@ -4,7 +4,7 @@ Installa:
 
 poi verifica con:
 
-`docker compose version`
+`$ docker-compose version`
 
 Poi setta il proxy:
 
