@@ -270,6 +270,7 @@ active
 
 $ systemctl --user is-enabled container-grist.service
 enabled
+```
 
 Se vuoi fermarlo e verificare:
 ```
