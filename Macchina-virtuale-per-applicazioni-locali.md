@@ -282,3 +282,18 @@ Se vuoi disabilitarlo:
 $ systemctl --user disable container-httpd.service
 Removed
 ```
+
+## NPM Registry
+
+Il registry ufficiale sembra bloccato dal proxy.
+C'è un mirror da configurare così:
+
+`$ npm config set registry https://registry.npmmirror.com/`
+
+Ecco la configurazione finale in ~/.npmrc:
+```
+proxy=http://proxy.ge.dipvvf.it:3128/
+https-proxy=http://proxy.ge.dipvvf.it:3128/
+http-proxy=http://proxy.ge.dipvvf.it:3128/
+registry=https://registry.npmmirror.com/
+```
