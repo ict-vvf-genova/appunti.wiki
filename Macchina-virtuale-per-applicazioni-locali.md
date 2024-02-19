@@ -114,6 +114,12 @@ Acquire::https::proxy "http://proxy.ge.dipvvf.it:3128/";
 
 Fonte: https://computingforgeeks.com/how-to-set-system-proxy-on-debian-linux/
 
+Anche il comando curl ha bisogno del settaggio del proxy così:
+
+```
+$ curl --proxy $http_proxy ...
+```
+
 Anche il demone Docker ha bisogno del settaggio del proxy.
 
 ```
