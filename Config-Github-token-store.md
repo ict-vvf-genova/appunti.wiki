@@ -1,4 +1,4 @@
-Copia il file `.config/credentials` sul server.
+Copia il file `.config/git/credentials` sul server.
 
 Attiva con:
 
